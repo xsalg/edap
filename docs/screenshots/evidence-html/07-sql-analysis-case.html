@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SQL 分析案例截图</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f5f7fb;
+      color: #111827;
+      font-family: Arial, "Microsoft YaHei", "PingFang SC", sans-serif;
+    }
+    .page {
+      width: 1440px;
+      min-height: 1000px;
+      padding: 42px 48px;
+    }
+    .header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: #2563eb;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: #2563eb;
+      border-radius: 8px;
+    }
+    h1 {
+      margin: 16px 0 8px;
+      font-size: 34px;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+    .subtitle {
+      margin: 0;
+      color: #475467;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    .summary {
+      max-width: 460px;
+      padding: 16px 18px;
+      background: #fff;
+      border: 1px solid #e6ebf2;
+      border-radius: 8px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+      color: #344054;
+      line-height: 1.7;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .metric {
+      padding: 18px 20px;
+      background: #fff;
+      border: 1px solid #e6ebf2;
+      border-radius: 8px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+    }
+    .metric span {
+      display: block;
+      color: #667085;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+    .metric strong {
+      font-size: 26px;
+      line-height: 1.15;
+    }
+    .card {
+      margin-bottom: 18px;
+      background: #fff;
+      border: 1px solid #e6ebf2;
+      border-radius: 8px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+      overflow: hidden;
+    }
+    .card-title {
+      padding: 16px 20px;
+      border-bottom: 1px solid #e6ebf2;
+    }
+    .card-title strong {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+    .card-title span {
+      color: #667085;
+      font-size: 13px;
+    }
+    .card-body {
+      padding: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th {
+      background: #f8fafc;
+      color: #475467;
+      text-align: left;
+      font-weight: 700;
+      padding: 12px 14px;
+      border-bottom: 1px solid #e6ebf2;
+    }
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #edf1f7;
+      color: #344054;
+      vertical-align: top;
+    }
+    .right { text-align: right; }
+    .terminal {
+      min-height: 560px;
+      padding: 20px 22px;
+      background: #0f172a;
+      color: #dbeafe;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 16px;
+      line-height: 1.7;
+      border-radius: 8px;
+    }
+    .terminal div { white-space: pre-wrap; }
+    .terminal span { color: #93c5fd; }
+    .terminal .ok { color: #86efac; }
+    .terminal .run { color: #facc15; }
+    .sql {
+      max-height: 365px;
+      margin: 0;
+      padding: 18px 20px;
+      overflow: hidden;
+      background: #111827;
+      color: #dbeafe;
+      border-radius: 8px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="header">
+      <div>
+        <div class="brand"><div class="brand-mark">E</div><span>EDAP 数据分析平台</span></div>
+        <h1>SQL 分析案例截图</h1>
+        <p class="subtitle">以 GMV 趋势分析为例，展示日期聚合、窗口函数和环比计算。</p>
+      </div>
+      <div class="summary">案例文件：<br><strong>database/sql-analysis/01_gmv_trend_analysis.sql</strong><br>核心能力：聚合、LAG、环比、退款口径</div>
+    </section>
+    
+      <section class="card">
+        <div class="card-title"><strong>SQL 案例代码</strong><span>完整 SQL 文件已沉淀在 SQL 分析案例库</span></div>
+        <div class="card-body"><pre class="sql">/*
+业务问题：
+最近 30 天平台 GMV、订单数、客单价是否存在明显波动？哪几天环比变化最大？
+
+分析周期：
+默认最近 30 天。
+
+使用表：
+dwd_order_detail
+
+核心指标：
+GMV、净 GMV、订单数、支付用户数、客单价、退款率、GMV 环比。
+*/
+
+USE realtime_db;
+
+WITH daily_orders AS (
+    SELECT
+        DATE(event_time) AS stat_date,
+        SUM(COALESCE(amount, 0)) AS gmv,
+        SUM(COALESCE(amount, 0) - COALESCE(refund_amount, 0)) AS net_gmv,
+        COUNT(DISTINCT order_id) AS order_count,
+        COUNT(DISTINCT user_id) AS pay_user_count,
+        COUNT(DISTINCT CASE
+            WHEN COALESCE(refund_amount, 0) &gt; 0
+              OR LOWER(COALESCE(refund_status, &#39;&#39;)) IN (&#39;refunded&#39;, &#39;refund&#39;, &#39;success&#39;)
+            THEN order_id
+        END) AS refund_order_count,
+        SUM(COALESCE(refund_amount, 0)) AS refund_amount
+    FROM dwd_order_detail
+    WHERE event_time &gt;= DATE_SUB(CURRENT_DATE, INTERVAL 30 DAY)
+      AND LOWER(COALESCE(order_status, status, &#39;paid&#39;)) NOT IN (&#39;cancelled&#39;, &#39;canceled&#39;, &#39;closed&#39;, &#39;failed&#39;)
+    GROUP BY DATE(event_time)
+),
+daily_with_lag AS (
+    SELECT
+        stat_date,
+        gmv,
+        net_gmv,
+        order_count,
+        pay_user_count,
+        ROUND(gmv / NULLIF(order_count, 0), 2) AS avg_order_value,
+        ROUND(refund_order_count / NULLIF(order_count, 0), 4) AS refund_rate,
+        LAG(gmv) OVER (ORDER BY stat_date) AS previous_gmv
+    FROM daily_orders
+)
+SELECT
+    stat_date,
+    gmv,
+    net_gmv,
+    order_count,
+    pay_user_count,
+    avg_order_value,
+    refund_rate,
+    previous_gmv,
+    ROUND((gmv - previous_gmv) / NULLIF(previous_gmv, 0), 4) AS gmv_mom_rate
+FROM daily_with_lag
+ORDER BY stat_date;
+
+</pre></div>
+      </section>
+      <section class="card">
+        <div class="card-title"><strong>执行结果样例</strong><span>最近统计周期 GMV、净 GMV、订单数、客单价、退款率和 GMV 环比</span></div>
+        <div class="card-body">
+  <table>
+    <thead>
+      <tr><th>日期</th><th>GMV</th><th>净 GMV</th><th>订单数</th><th>支付用户</th><th>客单价</th><th>退款率(%)</th><th>GMV环比(%)</th></tr>
+    </thead>
+    <tbody>
+      
+        <tr><td class="">2026-06-09</td><td class="right">8692227.91</td><td class="right">8692227.91</td><td class="right">1047</td><td class="right">1047</td><td class="right">8302.03</td><td class="right">0.00</td><td class="right">-64.43</td></tr>
+      
+        <tr><td class="">2026-06-03</td><td class="right">24438299.76</td><td class="right">24438299.76</td><td class="right">2744</td><td class="right">2739</td><td class="right">8906.09</td><td class="right">0.00</td><td class="right">61.09</td></tr>
+      
+        <tr><td class="">2026-05-21</td><td class="right">15170736.60</td><td class="right">15170736.60</td><td class="right">1764</td><td class="right">1763</td><td class="right">8600.19</td><td class="right">0.00</td><td class="right">-75.70</td></tr>
+      
+        <tr><td class="">2026-05-20</td><td class="right">62443321.49</td><td class="right">62443321.49</td><td class="right">7631</td><td class="right">7590</td><td class="right">8182.85</td><td class="right">0.00</td><td class="right">1130.37</td></tr>
+      
+        <tr><td class="">2026-05-18</td><td class="right">5075180.78</td><td class="right">4629268.44</td><td class="right">590</td><td class="right">304</td><td class="right">8602.00</td><td class="right">17.46</td><td class="right">15.90</td></tr>
+      
+        <tr><td class="">2026-05-17</td><td class="right">4378775.39</td><td class="right">3918571.85</td><td class="right">572</td><td class="right">346</td><td class="right">7655.20</td><td class="right">16.43</td><td class="right">-9.52</td></tr>
+      
+        <tr><td class="">2026-05-16</td><td class="right">4839329.71</td><td class="right">4021407.64</td><td class="right">544</td><td class="right">362</td><td class="right">8895.83</td><td class="right">21.69</td><td class="right">0.92</td></tr>
+      
+        <tr><td class="">2026-05-15</td><td class="right">4795435.82</td><td class="right">4127915.56</td><td class="right">552</td><td class="right">372</td><td class="right">8687.38</td><td class="right">20.83</td><td class="right">6.43</td></tr>
+      
+    </tbody>
+  </table>
+</div>
+      </section>
+    
+  </main>
+</body>
+</html>

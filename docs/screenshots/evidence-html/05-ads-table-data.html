@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ADS 分析表数据截图</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f5f7fb;
+      color: #111827;
+      font-family: Arial, "Microsoft YaHei", "PingFang SC", sans-serif;
+    }
+    .page {
+      width: 1440px;
+      min-height: 1000px;
+      padding: 42px 48px;
+    }
+    .header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: #2563eb;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: #2563eb;
+      border-radius: 8px;
+    }
+    h1 {
+      margin: 16px 0 8px;
+      font-size: 34px;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+    .subtitle {
+      margin: 0;
+      color: #475467;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    .summary {
+      max-width: 460px;
+      padding: 16px 18px;
+      background: #fff;
+      border: 1px solid #e6ebf2;
+      border-radius: 8px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+      color: #344054;
+      line-height: 1.7;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .metric {
+      padding: 18px 20px;
+      background: #fff;
+      border: 1px solid #e6ebf2;
+      border-radius: 8px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+    }
+    .metric span {
+      display: block;
+      color: #667085;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+    .metric strong {
+      font-size: 26px;
+      line-height: 1.15;
+    }
+    .card {
+      margin-bottom: 18px;
+      background: #fff;
+      border: 1px solid #e6ebf2;
+      border-radius: 8px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+      overflow: hidden;
+    }
+    .card-title {
+      padding: 16px 20px;
+      border-bottom: 1px solid #e6ebf2;
+    }
+    .card-title strong {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+    .card-title span {
+      color: #667085;
+      font-size: 13px;
+    }
+    .card-body {
+      padding: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th {
+      background: #f8fafc;
+      color: #475467;
+      text-align: left;
+      font-weight: 700;
+      padding: 12px 14px;
+      border-bottom: 1px solid #e6ebf2;
+    }
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #edf1f7;
+      color: #344054;
+      vertical-align: top;
+    }
+    .right { text-align: right; }
+    .terminal {
+      min-height: 560px;
+      padding: 20px 22px;
+      background: #0f172a;
+      color: #dbeafe;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 16px;
+      line-height: 1.7;
+      border-radius: 8px;
+    }
+    .terminal div { white-space: pre-wrap; }
+    .terminal span { color: #93c5fd; }
+    .terminal .ok { color: #86efac; }
+    .terminal .run { color: #facc15; }
+    .sql {
+      max-height: 365px;
+      margin: 0;
+      padding: 18px 20px;
+      overflow: hidden;
+      background: #111827;
+      color: #dbeafe;
+      border-radius: 8px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="header">
+      <div>
+        <div class="brand"><div class="brand-mark">E</div><span>EDAP 数据分析平台</span></div>
+        <h1>ADS 分析表数据截图</h1>
+        <p class="subtitle">经营分析看板和 A/B 实验页面直接读取这些 ADS 结果表。</p>
+      </div>
+      <div class="summary">当前 ADS 扩展表共 <strong>868</strong> 行，最新统计日期为 <strong>2026-06-09</strong>。</div>
+    </section>
+    
+      <section class="grid">
+        <div class="metric"><span>ADS 表数量</span><strong>8</strong></div>
+        <div class="metric"><span>ADS 总行数</span><strong>868</strong></div>
+        <div class="metric"><span>最新统计日</span><strong>2026-06-09</strong></div>
+        <div class="metric"><span>A/B 结果行数</span><strong>36</strong></div>
+      </section>
+      <section class="card">
+        <div class="card-title"><strong>ADS 扩展表行数</strong><span>确认经营分析、漏斗、分群、质量和 A/B 结果均已落表</span></div>
+        <div class="card-body">
+  <table>
+    <thead>
+      <tr><th>表名</th><th>行数</th><th>最新日期</th></tr>
+    </thead>
+    <tbody>
+      
+        <tr><td class="">ads_business_overview</td><td class="right">18</td><td class="">2026-06-09</td></tr>
+      
+        <tr><td class="">ads_category_analysis</td><td class="right">136</td><td class="">2026-06-09</td></tr>
+      
+        <tr><td class="">ads_channel_analysis</td><td class="right">368</td><td class="">2026-06-09</td></tr>
+      
+        <tr><td class="">ads_conversion_funnel_analysis</td><td class="right">90</td><td class="">2026-06-09</td></tr>
+      
+        <tr><td class="">ads_repurchase_summary</td><td class="right">18</td><td class="">2026-06-09</td></tr>
+      
+        <tr><td class="">ads_user_segment_summary</td><td class="right">112</td><td class="">2026-06-09</td></tr>
+      
+        <tr><td class="">ads_data_quality_report</td><td class="right">90</td><td class="">2026-06-09</td></tr>
+      
+        <tr><td class="">ads_ab_test_result</td><td class="right">36</td><td class="">2026-06-09</td></tr>
+      
+    </tbody>
+  </table>
+</div>
+      </section>
+      <section class="card">
+        <div class="card-title"><strong>经营总览 ADS 样例</strong><span>展示 GMV、订单数、支付用户、转化率和退款率</span></div>
+        <div class="card-body">
+  <table>
+    <thead>
+      <tr><th>日期</th><th>GMV</th><th>订单数</th><th>支付用户</th><th>支付转化率(%)</th><th>退款率(%)</th></tr>
+    </thead>
+    <tbody>
+      
+        <tr><td class="">2026-06-09</td><td class="right">7787767.88</td><td class="right">936</td><td class="right">936</td><td class="right">35.49</td><td class="right">0.00</td></tr>
+      
+        <tr><td class="">2026-06-03</td><td class="right">21222544.78</td><td class="right">2428</td><td class="right">2427</td><td class="right">35.03</td><td class="right">0.00</td></tr>
+      
+        <tr><td class="">2026-05-21</td><td class="right">13433019.14</td><td class="right">1574</td><td class="right">1573</td><td class="right">35.54</td><td class="right">0.00</td></tr>
+      
+        <tr><td class="">2026-05-20</td><td class="right">55905153.72</td><td class="right">6832</td><td class="right">6804</td><td class="right">32.67</td><td class="right">0.00</td></tr>
+      
+        <tr><td class="">2026-05-18</td><td class="right">4830649.39</td><td class="right">545</td><td class="right">296</td><td class="right">197.33</td><td class="right">18.90</td></tr>
+      
+        <tr><td class="">2026-05-17</td><td class="right">4148237.58</td><td class="right">520</td><td class="right">325</td><td class="right">35.91</td><td class="right">18.08</td></tr>
+      
+        <tr><td class="">2026-05-16</td><td class="right">4283597.76</td><td class="right">483</td><td class="right">337</td><td class="right">21.97</td><td class="right">24.43</td></tr>
+      
+        <tr><td class="">2026-05-15</td><td class="right">4445906.41</td><td class="right">512</td><td class="right">355</td><td class="right">23.04</td><td class="right">22.46</td></tr>
+      
+    </tbody>
+  </table>
+</div>
+      </section>
+      <section class="card">
+        <div class="card-title"><strong>A/B 实验 ADS 样例</strong><span>展示 control/treatment 分组、样本量、支付率、提升率和结论</span></div>
+        <div class="card-body">
+  <table>
+    <thead>
+      <tr><th>日期</th><th>分组</th><th>样本</th><th>支付率(%)</th><th>提升率(%)</th><th>结论</th></tr>
+    </thead>
+    <tbody>
+      
+        <tr><td class="">2026-06-09</td><td class="">control</td><td class="right">1319</td><td class="right">0.08</td><td class="right">0.00</td><td class="">对照组基准数据</td></tr>
+      
+        <tr><td class="">2026-06-09</td><td class="">treatment</td><td class="right">1318</td><td class="right">0.00</td><td class="right">-100.00</td><td class="">实验组支付转化率低于对照组，建议暂停策略并排查原因</td></tr>
+      
+        <tr><td class="">2026-06-03</td><td class="">control</td><td class="right">3474</td><td class="right">0.32</td><td class="right">0.00</td><td class="">对照组基准数据</td></tr>
+      
+        <tr><td class="">2026-06-03</td><td class="">treatment</td><td class="right">3454</td><td class="right">0.26</td><td class="right">-18.75</td><td class="">实验组支付转化率低于对照组，建议暂停策略并排查原因</td></tr>
+      
+        <tr><td class="">2026-05-21</td><td class="">control</td><td class="right">2255</td><td class="right">0.44</td><td class="right">0.00</td><td class="">对照组基准数据</td></tr>
+      
+        <tr><td class="">2026-05-21</td><td class="">treatment</td><td class="right">2171</td><td class="right">0.23</td><td class="right">-47.73</td><td class="">实验组支付转化率低于对照组，建议暂停策略并排查原因</td></tr>
+      
+        <tr><td class="">2026-05-20</td><td class="">control</td><td class="right">10438</td><td class="right">1.06</td><td class="right">0.00</td><td class="">对照组基准数据</td></tr>
+      
+        <tr><td class="">2026-05-20</td><td class="">treatment</td><td class="right">10388</td><td class="right">0.84</td><td class="right">-20.75</td><td class="">实验组支付转化率低于对照组，建议暂停策略并排查原因</td></tr>
+      
+    </tbody>
+  </table>
+</div>
+      </section>
+    
+  </main>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Spark 离线任务运行截图</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f5f7fb;
+      color: #111827;
+      font-family: Arial, "Microsoft YaHei", "PingFang SC", sans-serif;
+    }
+    .page {
+      width: 1440px;
+      min-height: 1000px;
+      padding: 42px 48px;
+    }
+    .header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: #2563eb;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: #2563eb;
+      border-radius: 8px;
+    }
+    h1 {
+      margin: 16px 0 8px;
+      font-size: 34px;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+    .subtitle {
+      margin: 0;
+      color: #475467;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    .summary {
+      max-width: 460px;
+      padding: 16px 18px;
+      background: #fff;
+      border: 1px solid #e6ebf2;
+      border-radius: 8px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+      color: #344054;
+      line-height: 1.7;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .metric {
+      padding: 18px 20px;
+      background: #fff;
+      border: 1px solid #e6ebf2;
+      border-radius: 8px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+    }
+    .metric span {
+      display: block;
+      color: #667085;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+    .metric strong {
+      font-size: 26px;
+      line-height: 1.15;
+    }
+    .card {
+      margin-bottom: 18px;
+      background: #fff;
+      border: 1px solid #e6ebf2;
+      border-radius: 8px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+      overflow: hidden;
+    }
+    .card-title {
+      padding: 16px 20px;
+      border-bottom: 1px solid #e6ebf2;
+    }
+    .card-title strong {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+    .card-title span {
+      color: #667085;
+      font-size: 13px;
+    }
+    .card-body {
+      padding: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th {
+      background: #f8fafc;
+      color: #475467;
+      text-align: left;
+      font-weight: 700;
+      padding: 12px 14px;
+      border-bottom: 1px solid #e6ebf2;
+    }
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #edf1f7;
+      color: #344054;
+      vertical-align: top;
+    }
+    .right { text-align: right; }
+    .terminal {
+      min-height: 560px;
+      padding: 20px 22px;
+      background: #0f172a;
+      color: #dbeafe;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 16px;
+      line-height: 1.7;
+      border-radius: 8px;
+    }
+    .terminal div { white-space: pre-wrap; }
+    .terminal span { color: #93c5fd; }
+    .terminal .ok { color: #86efac; }
+    .terminal .run { color: #facc15; }
+    .sql {
+      max-height: 365px;
+      margin: 0;
+      padding: 18px 20px;
+      overflow: hidden;
+      background: #111827;
+      color: #dbeafe;
+      border-radius: 8px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="header">
+      <div>
+        <div class="brand"><div class="brand-mark">E</div><span>EDAP 数据分析平台</span></div>
+        <h1>Spark 离线任务运行截图</h1>
+        <p class="subtitle">OfflineApp 串联日报、留存、RFM、经营分析 ADS、预测和实时回填任务。</p>
+      </div>
+      <div class="summary">日志文件：<br><strong>logs/offline-2026-06-09.log</strong><br>关键状态：<strong>OfflineApp completed</strong></div>
+    </section>
+    
+      <section class="grid">
+        <div class="metric"><span>统计日期</span><strong>2026-06-09</strong></div>
+        <div class="metric"><span>Spark 应用</span><strong>EDAP-Offline</strong></div>
+        <div class="metric"><span>核心任务</span><strong>AnalysisAdsJob</strong></div>
+        <div class="metric"><span>运行结果</span><strong style="color:#16a34a">完成</strong></div>
+      </section>
+      <section class="card">
+        <div class="card-title"><strong>离线任务关键日志</strong><span>保留面试展示需要的关键运行记录</span></div>
+        <div class="card-body">
+  <div class="terminal">
+    <div class="run"><span>$</span> ﻿[2026-06-09 12:39:37] Start OfflineApp for 2026-06-09</div><div class="run"><span>$</span> 26/06/09 12:40:20 INFO SparkContext: Running Spark version 3.3.1</div><div class=""><span>$</span> 26/06/09 12:40:20 INFO SparkContext: Submitted application: EDAP-Offline-Processing</div><div class="run"><span>$</span> Running DailyReportJob for: 2026-06-09</div><div class="run"><span>$</span> Running RetentionJob for: 2026-06-09</div><div class="run"><span>$</span> Running RFMSegmentJob for: 2026-06-09</div><div class="run"><span>$</span> Running AnalysisAdsJob for: 2026-06-09</div><div class="ok"><span>$</span> AnalysisAdsJob completed for: 2026-06-09</div><div class="ok"><span>$</span> ForecastJob completed for: 2026-06-09</div><div class="ok"><span>$</span> RealtimeBackfillJob completed for: 2026-06-09</div><div class="ok"><span>$</span> Offline processing completed for: 2026-06-09</div><div class="ok"><span>$</span> [2026-06-09 12:40:40] OfflineApp completed for 2026-06-09</div>
+  </div>
+</div>
+      </section>
+    
+  </main>
+</body>
+</html>

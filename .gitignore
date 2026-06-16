@@ -1,0 +1,30 @@
+# IDE and local environments
+.idea/
+.vscode/
+.venv/
+
+# Logs and runtime output
+logs/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node / Vite
+node_modules/
+dist/
+
+# JVM / Maven / Scala
+target/
+*.class
+
+# Local config and secrets
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db
